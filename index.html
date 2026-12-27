@@ -3,16 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Alantor Studios — Alantor Amerikano Okey Offline. Ücretsiz, reklamsız, çevrimdışı 3D Amerikano Okey masa oyunu (Windows x64 & Masaüstü Web)." />
+  <meta name="description" content="Alantor Studios — Alantor Amerikano Okey Offline (v0.2.2-beta). Ücretsiz, reklamsız, çevrimdışı 3D Amerikano Okey masa oyunu (Windows x64 & Masaüstü Web)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Alantor Studios" />
+  <meta property="og:title" content="Alantor Studios — Amerikano Okey Offline" />
+  <meta property="og:description" content="Bir çay, bir gün batımı, bir el daha. Ücretsiz ve reklamsız 13 ellik 3D Amerikano Okey. Windows'ta çevrimdışı veya tarayıcıda oyna." />
+  <meta property="og:url" content="https://alantortr.github.io/" />
+  <meta property="og:image" content="https://alantortr.github.io/assets/og_campaign_a_1200x630.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Alantor Studios — Amerikano Okey Offline" />
+  <meta name="twitter:description" content="Ücretsiz ve reklamsız 3D Amerikano Okey. 13 el, 3 yapay zekâ rakibi. Windows & Web Edition." />
+  <meta name="twitter:image" content="https://alantortr.github.io/assets/og_campaign_a_1200x630.webp" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon-180x180.png" />
   <title>Alantor Studios — Alantor Amerikano Okey Offline</title>
   <style>
-    :root { --bg:#050608; --surface:#0e1015; --surface2:#141720; --red:#dc2626; --red-hover:#b91c1c; --silver:#f1f5f9; --muted:#94a3b8; --line:rgba(241,245,249,0.14); }
+    :root { --bg:#050608; --surface:#0e1015; --surface2:#141720; --red:#dc2626; --red-hover:#b91c1c; --gold:#d6b477; --silver:#f1f5f9; --muted:#94a3b8; --line:rgba(241,245,249,0.14); }
     * { box-sizing:border-box; margin:0; padding:0; }
     html { scroll-behavior:smooth; }
     body { background:var(--bg); color:var(--silver); font-family:"Segoe UI",system-ui,-apple-system,sans-serif; overflow-x:hidden; line-height:1.6; }
     a { color:inherit; text-decoration:none; }
-    .cinema-hero { position:relative; min-height:92vh; display:flex; flex-direction:column; justify-content:space-between; background:url('./assets/shot-gameplay-1080p.png') center/cover no-repeat; }
-    .cinema-hero::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,6,8,0.84) 0%, rgba(5,6,8,0.36) 44%, rgba(5,6,8,0.97) 100%); }
+    .cinema-hero { position:relative; min-height:92vh; display:flex; flex-direction:column; justify-content:space-between; background:url('./assets/campaign_a_aegean_dream.webp') center/cover no-repeat; }
+    .cinema-hero::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(5,6,8,0.82) 0%, rgba(5,6,8,0.34) 45%, rgba(5,6,8,0.96) 100%); }
     .top-bar, .hero-bottom { position:relative; z-index:2; max-width:1320px; width:100%; margin:0 auto; padding:20px 28px; }
     .top-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
     .logo-wrap { display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:0.2em; font-size:14px; }
@@ -23,22 +36,28 @@
     .lang-switch { display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:rgba(5,6,8,0.7); }
     .lang-btn { background:transparent; border:none; color:var(--muted); padding:6px 11px; font-size:12px; font-weight:700; cursor:pointer; }
     .lang-btn.active { background:var(--red); color:#fff; }
-    .hero-bottom { padding-bottom:64px; }
-    .kicker { color:#f87171; font-size:12px; letter-spacing:0.24em; text-transform:uppercase; font-weight:700; margin-bottom:12px; }
-    .hero-bottom h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(36px,5.8vw,70px); line-height:1.04; font-weight:700; color:#fff; max-width:860px; text-shadow:0 8px 32px rgba(0,0,0,0.78); margin-bottom:18px; }
-    .hero-bottom p { font-size:17px; max-width:640px; color:rgba(241,245,249,0.88); margin-bottom:28px; }
-    .actions { display:flex; gap:14px; flex-wrap:wrap; }
+    .hero-bottom { padding-bottom:58px; }
+    .kicker { color:#f87171; font-size:12px; letter-spacing:0.22em; text-transform:uppercase; font-weight:700; margin-bottom:14px; }
+    .hero-product-logo { display:block; width:min(440px, 84vw); height:auto; margin-bottom:14px; filter:drop-shadow(0 8px 26px rgba(0,0,0,0.78)); }
+    .hero-slogan { font-family:Georgia,"Times New Roman",serif; font-size:clamp(22px,2.8vw,32px); font-style:italic; color:#f5ecd9; margin-bottom:14px; text-shadow:0 4px 18px rgba(0,0,0,0.72); }
+    .hero-bottom p { font-size:16.5px; max-width:650px; color:rgba(241,245,249,0.9); margin-bottom:26px; }
+    .actions { display:flex; gap:14px; flex-wrap:wrap; align-items:center; }
     .cta-primary { background:var(--red); color:#fff; padding:15px 30px; border-radius:5px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; font-size:13.5px; transition:.2s; }
     .cta-primary:hover { background:var(--red-hover); transform:translateY(-1px); }
-    .cta-outline { border:1px solid rgba(255,255,255,0.45); background:rgba(5,6,8,0.68); color:#fff; padding:15px 28px; border-radius:5px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; font-size:13.5px; transition:.2s; }
+    .cta-outline { border:1px solid rgba(255,255,255,0.52); background:rgba(5,6,8,0.72); color:#fff; padding:15px 28px; border-radius:5px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; font-size:13.5px; transition:.2s; }
     .cta-outline:hover { background:rgba(255,255,255,0.14); }
+    .art-note { margin-top:14px; font-size:11.5px; color:rgba(241,245,249,0.62); letter-spacing:0.03em; }
     .strip { max-width:1320px; margin:0 auto; padding:64px 28px; }
     .asym { display:grid; grid-template-columns:1.35fr 0.85fr; gap:24px; align-items:stretch; }
-    .asym img { width:100%; height:100%; object-fit:cover; border-radius:8px; border:1px solid var(--line); }
+    .asym figure { position:relative; margin:0; border-radius:8px; overflow:hidden; border:1px solid var(--line); background:var(--surface); }
+    .asym img { width:100%; height:100%; object-fit:cover; display:block; }
+    .art-tag { position:absolute; left:12px; bottom:12px; background:rgba(5,6,8,0.78); color:var(--gold); font-size:11px; padding:4px 9px; border-radius:4px; border:1px solid rgba(214,180,119,0.35); }
     .stack { display:flex; flex-direction:column; gap:16px; justify-content:center; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:32px; }
     .stack h2 { font-family:Georgia,serif; font-size:28px; color:#fff; }
     .stack p { color:var(--muted); font-size:15px; }
-    .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin-top:24px; }
+    .section-eyebrow { margin-top:44px; margin-bottom:6px; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+    .section-sub { font-size:14px; color:var(--muted); margin-bottom:16px; }
+    .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
     .gallery figure { background:var(--surface); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
     .gallery img { width:100%; display:block; aspect-ratio:16/9; object-fit:cover; }
     .gallery figcaption { padding:10px 14px; font-size:13px; color:var(--muted); }
@@ -47,7 +66,6 @@
     .box h3 { font-size:18px; margin-bottom:10px; color:#fff; }
     .box p, .box li { font-size:14px; color:var(--muted); }
     .box ul { padding-left:18px; display:flex; flex-direction:column; gap:7px; }
-    .box a.link { color:#fca5a5; text-decoration:underline; }
     .online-panel { background:linear-gradient(135deg,#150d12 0%,#0e1118 100%); border:1px solid rgba(220,38,38,0.45); border-radius:10px; padding:32px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
     .badge { display:inline-block; background:var(--red); color:#fff; font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
     .legal-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px; }
@@ -64,6 +82,7 @@
       <div class="nav-group">
         <nav class="nav">
           <a href="#vitrin" data-i18n="navShowcase">Vitrin</a>
+          <a href="#oynanis" data-i18n="navGameplay">Gerçek Oynanış</a>
           <a href="#nasil" data-i18n="navHowTo">Nasıl Oynanır</a>
           <a href="#indir" data-i18n="navDownload">İndir &amp; Sürüm</a>
           <a href="#online" data-i18n="navOnline">Online</a>
@@ -76,29 +95,39 @@
       </div>
     </div>
     <div class="hero-bottom" id="top">
-      <div class="kicker" data-i18n="kicker">ÜCRETSİZ · REKLAMSIZ · ÇEVRİMDIŞI · 3D MASA OYUNU</div>
-      <h1>Alantor Amerikano Okey Offline</h1>
-      <p data-i18n="heroLead">Ege kıyısında gün batımı atmosferinde, gerçekçi 3D melamin taş ve ceviz ıstaka işçiliğiyle eksiksiz 13 ellik Amerikano Okey deneyimi. Tamamen ücretsiz, reklamsız ve çevrimdışı.</p>
+      <div class="kicker" data-i18n="kicker">ÜCRETSİZ · REKLAMSIZ · ÇEVRİMDIŞI · 3D MASA OYUNU · v0.2.2-BETA</div>
+      <img class="hero-product-logo" src="./assets/amerikano_okey_logo02_dark.svg" alt="Amerikano Okey" />
+      <div class="hero-slogan" data-i18n="heroSlogan">Bir çay, bir gün batımı, bir el daha.</div>
+      <p data-i18n="heroLead">Ege kıyısında gün batımı atmosferinde, gerçekçi 3D melamin taş ve ceviz ıstaka işçiliğiyle eksiksiz 13 ellik Amerikano Okey deneyimi. Tamamen ücretsiz, reklamsız ve üyelik gerektirmez.</p>
       <div class="actions">
-        <a class="cta-primary" id="btn-play-web" href="#indir" data-i18n="ctaPlayWeb">Tarayıcıda Oyna</a>
-        <a class="cta-outline" id="btn-download-win" href="#indir" data-i18n="ctaDownloadWin">Windows için İndir</a>
+        <a class="cta-primary" id="btn-play-web" href="https://alantortr.github.io/amerikano-okey/" target="_blank" rel="noopener" data-i18n="ctaPlayWeb">Tarayıcıda Oyna</a>
+        <a class="cta-outline" id="btn-download-win" href="https://github.com/AlantorTR/AmerikanoOkey-Offline/releases/tag/v0.2.2-beta" target="_blank" rel="noopener" data-i18n="ctaDownloadWin">Windows için İndir (v0.2.2)</a>
       </div>
+      <div class="art-note" data-i18n="heroArtNote">Üst görsel: Sinematik tanıtım sanatı (Campaign A). Gerçek oyun içi ekran görüntüleri aşağıdaki oynanış galerisinde yer alır.</div>
     </div>
   </section>
 
   <section class="strip" id="vitrin">
     <div class="asym">
-      <img src="./assets/shot-ultrawide.png" alt="Alantor Amerikano Okey 21:9 Oyun İçi Görünüm" />
+      <figure>
+        <img src="./assets/campaign_b_golden_hour.webp" alt="Amerikano Okey — Her taşta gerçek masa hissi" loading="lazy" />
+        <span class="art-tag" data-i18n="keyArtTag">Sinematik Tanıtım Sanatı</span>
+      </figure>
       <div class="stack">
-        <h2 data-i18n="showcaseTitle">Gerçek Bir Ege Balkonu Hissi</h2>
+        <h2 data-i18n="showcaseTitle">Her Taşta Gerçek Masa Hissi</h2>
         <p data-i18n="showcaseP1">Refined Vintage 3D taşlar, ceviz ıstakalar, zümrüt çuha masa, 72 gerçekçi ses efekti ve onaylı Dengeli (balancedPlayerV2) kamera açısıyla uzun oyunlarda gözü yormayan gerçekçi masa deneyimi.</p>
-        <p data-i18n="showcaseP2">Kolay, Orta ve Zor seviyelerinde gizli taşlara erişmeyen tamamen adil stratejik yapay zekâ ve kriptografik rastgele taş dağıtımı.</p>
+        <p data-i18n="showcaseP2">Kolay, Orta ve Zor seviyelerinde gizli taşlara erişmeyen tamamen adil 3 yapay zekâ rakibi ve kriptografik rastgele taş dağıtımı.</p>
       </div>
     </div>
-    <div class="gallery">
-      <figure><img src="./assets/shot-main-menu.png" alt="Ana Menü" /><figcaption data-i18n="capMenu">Ana Menü ve Zorluk Seçimi</figcaption></figure>
-      <figure><img src="./assets/shot-gameplay-1080p.png" alt="1080p Oynanış" /><figcaption data-i18n="capGame">Onaylı Dengeli Kamera (1080p)</figcaption></figure>
-      <figure><img src="./assets/shot-gameplay-clean.png" alt="Ferah Oyun Alanı" /><figcaption data-i18n="capClean">Sağ Daraltılabilir Kontrol Paneli</figcaption></figure>
+
+    <div id="oynanis">
+      <div class="section-eyebrow" data-i18n="gameplayEyebrow">GERÇEK OYUN İÇİ EKRAN GÖRÜNTÜLERİ</div>
+      <p class="section-sub" data-i18n="gameplaySub">Doğrudan gerçek 3D oyun motorundan alınmış oynanış kareleri (v0.2.2-beta · SC-01 Ege Terası).</p>
+      <div class="gallery">
+        <figure><img src="./assets/shot-main-menu.png" alt="Gerçek Oyun Ana Menü (v0.2.2-beta)" loading="lazy" /><figcaption data-i18n="capMenu">Ana Menü — Onaylı LOGO-02 Kimliği (v0.2.2-beta)</figcaption></figure>
+        <figure><img src="./assets/shot-gameplay-1080p.png" alt="Gerçek Oyun 1080p Oynanış" loading="lazy" /><figcaption data-i18n="capGame">Gerçek Oynanış — Onaylı Dengeli Kamera</figcaption></figure>
+        <figure><img src="./assets/shot-gameplay-clean.png" alt="Gerçek Oyun Ferah Masa" loading="lazy" /><figcaption data-i18n="capClean">Gerçek Oynanış — Daraltılabilir Sağ Kontrol Paneli</figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -113,11 +142,11 @@
         </ul>
       </div>
       <div class="box" id="indir">
-        <h3 data-i18n="dlTitle">İndirme &amp; Sürüm Notları (v0.2.1-beta)</h3>
+        <h3 data-i18n="dlTitle">İndirme &amp; Sürüm Notları (v0.2.2-beta)</h3>
         <ul>
-          <li data-i18n="dl1"><strong>Windows x64 (Setup EXE &amp; Portable ZIP):</strong> GitHub Releases üzerinden ücretsiz dağıtım (~295 MB, SHA-256 doğrulamalı).</li>
+          <li data-i18n="dl1"><strong>Windows x64 (Setup EXE &amp; Portable ZIP):</strong> GitHub Releases üzerinden ücretsiz çevrimdışı dağıtım (~295 MB, SHA-256 doğrulamalı).</li>
           <li data-i18n="dl2"><strong>Web Edition:</strong> Masaüstü Chrome, Edge ve Firefox (WebGL2). Mobil dokunmatik destek henüz sunulmamaktadır.</li>
-          <li data-i18n="dl3"><strong>SmartScreen Notu:</strong> İlk Windows sürümü imzasızdır; uyarıda <em>Ek bilgi → Yine de çalıştır</em> kullanılabilir. Güvenlik yazılımınızı kapatmayın.</li>
+          <li data-i18n="dl3"><strong>SmartScreen Notu:</strong> Windows sürümü imzasızdır; SHA-256 doğrulaması sonrası uyarıda <em>Ek bilgi → Yine de çalıştır</em> kullanılabilir. Güvenlik yazılımınızı kapatmayın.</li>
         </ul>
       </div>
       <div class="box" id="geri-bildirim">
@@ -125,7 +154,7 @@
         <ul>
           <li data-i18n="fb1">Hata bildirimleri, kural geri bildirimleri ve öneriler GitHub Issues üzerinden toplanır.</li>
           <li data-i18n="fb2">Sürüm Notları ve Bilinen Sorunlar resmi dağıtım deposunda güncel tutulur.</li>
-          <li data-i18n="fb3">Sürüm: <strong>Public Beta v0.2.1</strong> · Ücretsiz, reklamsız, hesapsız.</li>
+          <li data-i18n="fb3">Sürüm: <strong>Public Beta v0.2.2</strong> · Ücretsiz, reklamsız, hesapsız.</li>
         </ul>
       </div>
     </div>
@@ -136,7 +165,7 @@
       <div>
         <span class="badge" data-i18n="onlineBadge">GELİŞTİRME AŞAMASINDA</span>
         <h2 style="font-family:Georgia,serif;font-size:28px;color:#fff;margin-bottom:8px;">Alantor Amerikano Okey Online</h2>
-        <p style="color:var(--muted);max-width:720px;font-size:15px;" data-i18n="onlineDesc">Arkadaşlarınızla özel masalar, genel çevrimiçi lobi, bağlantı kopunca AI devralması ve isteğe bağlı sesli/görüntülü masa sohbeti ayrı bir ürün olarak geliştirme aşamasındadır. Bahis ve pay-to-win mekanikleri kesinlikle olmayacaktır.</p>
+        <p style="color:var(--muted);max-width:720px;font-size:15px;" data-i18n="onlineDesc">Arkadaşlarınızla özel masalar, genel çevrimiçi lobi ve bağlantı kopunca AI devralması ayrı bir ürün olarak geliştirme aşamasındadır. Bahis ve pay-to-win mekanikleri kesinlikle olmayacaktır.</p>
       </div>
     </div>
   </section>
@@ -155,88 +184,85 @@
   </section>
 
   <footer>
-    <p>© 2026 Alantor Studios · Alantor Amerikano Okey Offline (v0.2.1-beta)</p>
+    <p>© 2026 Alantor Studios · Alantor Amerikano Okey Offline (v0.2.2-beta)</p>
   </footer>
 
   <div class="sticky-bar">
     <span><strong>Alantor Amerikano Okey Offline</strong></span>
-    <a id="sticky-play-web" href="#indir" data-i18n="ctaPlayWeb">Tarayıcıda Oyna</a>
+    <a id="sticky-play-web" href="https://alantortr.github.io/amerikano-okey/" target="_blank" rel="noopener" data-i18n="ctaPlayWeb">Tarayıcıda Oyna</a>
     <span>·</span>
-    <a id="sticky-download-win" href="#indir" data-i18n="ctaDownloadWin">Windows için İndir</a>
+    <a id="sticky-download-win" href="https://github.com/AlantorTR/AmerikanoOkey-Offline/releases/tag/v0.2.2-beta" target="_blank" rel="noopener" data-i18n="ctaDownloadWin">Windows için İndir (v0.2.2)</a>
   </div>
 
   <script>
-    // CP-06 Production Links — populated upon final live publication approval
     const SITE_LINKS = {
       webGameUrl: 'https://alantortr.github.io/amerikano-okey/',
-      windowsReleaseUrl: 'https://github.com/AlantorTR/AmerikanoOkey-Offline/releases/tag/v0.2.1-beta',
+      windowsReleaseUrl: 'https://github.com/AlantorTR/AmerikanoOkey-Offline/releases/tag/v0.2.2-beta',
       githubIssuesUrl: 'https://github.com/AlantorTR/AmerikanoOkey-Offline/issues',
     };
-    if (SITE_LINKS.webGameUrl) {
-      ['btn-play-web', 'sticky-play-web'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) { el.href = SITE_LINKS.webGameUrl; el.target = '_blank'; el.rel = 'noopener'; }
-      });
-    }
-    if (SITE_LINKS.windowsReleaseUrl) {
-      ['btn-download-win', 'sticky-download-win'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) { el.href = SITE_LINKS.windowsReleaseUrl; el.target = '_blank'; el.rel = 'noopener'; }
-      });
-    }
 
     const I18N = {
       tr: {
-        navShowcase:'Vitrin', navHowTo:'Nasıl Oynanır', navDownload:'İndir & Sürüm', navOnline:'Online', navLegal:'Gizlilik & Koşullar',
-        kicker:'ÜCRETSİZ · REKLAMSIZ · ÇEVRİMDIŞI · 3D MASA OYUNU',
-        heroLead:'Ege kıyısında gün batımı atmosferinde, gerçekçi 3D melamin taş ve ceviz ıstaka işçiliğiyle eksiksiz 13 ellik Amerikano Okey deneyimi. Tamamen ücretsiz, reklamsız ve çevrimdışı.',
-        ctaPlayWeb:'Tarayıcıda Oyna', ctaDownloadWin:'Windows için İndir',
-        showcaseTitle:'Gerçek Bir Ege Balkonu Hissi',
+        navShowcase:'Vitrin', navGameplay:'Gerçek Oynanış', navHowTo:'Nasıl Oynanır', navDownload:'İndir & Sürüm', navOnline:'Online', navLegal:'Gizlilik & Koşullar',
+        kicker:'ÜCRETSİZ · REKLAMSIZ · ÇEVRİMDIŞI · 3D MASA OYUNU · v0.2.2-BETA',
+        heroSlogan:'Bir çay, bir gün batımı, bir el daha.',
+        heroLead:'Ege kıyısında gün batımı atmosferinde, gerçekçi 3D melamin taş ve ceviz ıstaka işçiliğiyle eksiksiz 13 ellik Amerikano Okey deneyimi. Tamamen ücretsiz, reklamsız ve üyelik gerektirmez.',
+        heroArtNote:'Üst görsel: Sinematik tanıtım sanatı (Campaign A). Gerçek oyun içi ekran görüntüleri aşağıdaki oynanış galerisinde yer alır.',
+        keyArtTag:'Sinematik Tanıtım Sanatı',
+        ctaPlayWeb:'Tarayıcıda Oyna', ctaDownloadWin:'Windows için İndir (v0.2.2)',
+        showcaseTitle:'Her Taşta Gerçek Masa Hissi',
         showcaseP1:'Refined Vintage 3D taşlar, ceviz ıstakalar, zümrüt çuha masa, 72 gerçekçi ses efekti ve onaylı Dengeli (balancedPlayerV2) kamera açısıyla uzun oyunlarda gözü yormayan gerçekçi masa deneyimi.',
-        showcaseP2:'Kolay, Orta ve Zor seviyelerinde gizli taşlara erişmeyen tamamen adil stratejik yapay zekâ ve kriptografik rastgele taş dağıtımı.',
-        capMenu:'Ana Menü ve Zorluk Seçimi', capGame:'Onaylı Dengeli Kamera (1080p)', capClean:'Sağ Daraltılabilir Kontrol Paneli',
+        showcaseP2:'Kolay, Orta ve Zor seviyelerinde gizli taşlara erişmeyen tamamen adil 3 yapay zekâ rakibi ve kriptografik rastgele taş dağıtımı.',
+        gameplayEyebrow:'GERÇEK OYUN İÇİ EKRAN GÖRÜNTÜLERİ',
+        gameplaySub:'Doğrudan gerçek 3D oyun motorundan alınmış oynanış kareleri (v0.2.2-beta · SC-01 Ege Terası).',
+        capMenu:'Ana Menü — Onaylı LOGO-02 Kimliği (v0.2.2-beta)', capGame:'Gerçek Oynanış — Onaylı Dengeli Kamera', capClean:'Gerçek Oynanış — Daraltılabilir Sağ Kontrol Paneli',
         howTitle:'Nasıl Oynanır',
         how1:'13 el boyunca küt, seri, karışık açılışlar, 12. el 5 Çift ve 13. el Düz Okey kuralları.',
         how2:'Sağ panelden Akıllı Diz, Seri/Küt/Çift Diz ve akıllı hamle önizlemesi ile hızlı ıstaka düzeni.',
         how3:'Otomatik yerel kayıt sayesinde maçınıza kaldığınız yerden devam edin. (Oyun içi arayüz dili Türkçedir.)',
-        dlTitle:'İndirme & Sürüm Notları (v0.2.1-beta)',
-        dl1:'Windows x64 (Setup EXE & Portable ZIP): GitHub Releases üzerinden ücretsiz dağıtım (~295 MB, SHA-256 doğrulamalı).',
+        dlTitle:'İndirme & Sürüm Notları (v0.2.2-beta)',
+        dl1:'Windows x64 (Setup EXE & Portable ZIP): GitHub Releases üzerinden ücretsiz çevrimdışı dağıtım (~295 MB, SHA-256 doğrulamalı).',
         dl2:'Web Edition: Masaüstü Chrome, Edge ve Firefox (WebGL2). Mobil dokunmatik destek henüz sunulmamaktadır.',
-        dl3:'SmartScreen Notu: İlk Windows sürümü imzasızdır; uyarıda Ek bilgi → Yine de çalıştır kullanılabilir. Güvenlik yazılımınızı kapatmayın.',
+        dl3:'SmartScreen Notu: Windows sürümü imzasızdır; SHA-256 doğrulaması sonrası uyarıda Ek bilgi → Yine de çalıştır kullanılabilir. Güvenlik yazılımınızı kapatmayın.',
         fbTitle:'Geri Bildirim & Destek',
         fb1:'Hata bildirimleri, kural geri bildirimleri ve öneriler GitHub Issues üzerinden toplanır.',
         fb2:'Sürüm Notları ve Bilinen Sorunlar resmi dağıtım deposunda güncel tutulur.',
-        fb3:'Sürüm: Public Beta v0.2.1 · Ücretsiz, reklamsız, hesapsız.',
+        fb3:'Sürüm: Public Beta v0.2.2 · Ücretsiz, reklamsız, hesapsız.',
         onlineBadge:'GELİŞTİRME AŞAMASINDA',
-        onlineDesc:'Arkadaşlarınızla özel masalar, genel çevrimiçi lobi, bağlantı kopunca AI devralması ve isteğe bağlı sesli/görüntülü masa sohbeti ayrı bir ürün olarak geliştirme aşamasındadır. Bahis ve pay-to-win mekanikleri kesinlikle olmayacaktır.',
+        onlineDesc:'Arkadaşlarınızla özel masalar, genel çevrimiçi lobi ve bağlantı kopunca AI devralması ayrı bir ürün olarak geliştirme aşamasındadır. Bahis ve pay-to-win mekanikleri kesinlikle olmayacaktır.',
         privTitle:'Gizlilik Politikası (Offline Sürüm)',
         privBody:'Alantor Amerikano Okey Offline kişisel veri toplamaz, reklam/analitik takipçisi içermez ve harici sunucuya bilgi göndermez. Oyun kayıtları ve ayarlarınız yalnızca kendi cihazınızda saklanır.',
         termsTitle:'Kullanım Koşulları & Üçüncü Taraf Lisansları',
         termsBody:'Alantor Amerikano Okey Offline kişisel ve ticari olmayan kullanım için ücretsiz (Freeware) ve kapalı kaynaklıdır. Electron (MIT), Chromium, Three.js (MIT) ile CC BY 4.0 / CC0 görsel-ses varlık atıfları uygulama içindeki Hakkında bölümünde ve THIRD_PARTY_LICENSES.txt dosyasında eksiksiz yer alır.'
       },
       en: {
-        navShowcase:'Showcase', navHowTo:'How to Play', navDownload:'Download & Notes', navOnline:'Online', navLegal:'Privacy & Terms',
-        kicker:'FREE · AD-FREE · OFFLINE · 3D TABLETOP GAME',
-        heroLead:'A complete 13-round Amerikano Okey tabletop experience set on an Aegean sunset balcony with handcrafted 3D melamine tiles and walnut racks. 100% free, ad-free, and offline.',
-        ctaPlayWeb:'Play in Browser', ctaDownloadWin:'Download for Windows',
-        showcaseTitle:'Authentic Aegean Balcony Atmosphere',
+        navShowcase:'Showcase', navGameplay:'Actual Gameplay', navHowTo:'How to Play', navDownload:'Download & Notes', navOnline:'Online', navLegal:'Privacy & Terms',
+        kicker:'FREE · AD-FREE · OFFLINE · 3D TABLETOP GAME · v0.2.2-BETA',
+        heroSlogan:'One cup of tea, one sunset, one more hand.',
+        heroLead:'A complete 13-round Amerikano Okey tabletop experience set on an Aegean sunset terrace with 3D melamine tiles and walnut racks. 100% free, ad-free, and no account required.',
+        heroArtNote:'Hero visual: Cinematic key art (Campaign A). Actual in-game screenshots are shown in the gameplay gallery below.',
+        keyArtTag:'Cinematic Key Art',
+        ctaPlayWeb:'Play in Browser', ctaDownloadWin:'Download for Windows (v0.2.2)',
+        showcaseTitle:'Authentic Tabletop Feel in Every Tile',
         showcaseP1:'Crafted with Refined Vintage 3D tiles, walnut racks, emerald felt table, 72 realistic audio effects, and the approved balancedPlayerV2 camera angle.',
-        showcaseP2:'Three fair AI difficulty levels (Easy, Medium, Hard) with zero access to hidden tiles and cryptographic random dealing.',
-        capMenu:'Main Menu & Difficulty Selection', capGame:'Approved Balanced Camera (1080p)', capClean:'Collapsible Right Control Panel',
+        showcaseP2:'Three fair AI opponents (Easy, Medium, Hard) with zero access to hidden tiles and cryptographic random dealing.',
+        gameplayEyebrow:'ACTUAL IN-GAME SCREENSHOTS',
+        gameplaySub:'Captured directly from the real 3D game engine (v0.2.2-beta · SC-01 Aegean Terrace).',
+        capMenu:'Main Menu — Approved LOGO-02 Identity (v0.2.2-beta)', capGame:'Actual Gameplay — Approved Balanced Camera', capClean:'Actual Gameplay — Collapsible Right Panel',
         howTitle:'How to Play',
         how1:'Full 13-round Amerikano Okey rules including sets, runs, mixed rounds, 5-Pairs (Round 12), and Classic Okey (Round 13).',
         how2:'Smart arrangement (Smart / Run / Set / Pair sort) and strategic move previews via the collapsible right panel.',
         how3:'Automatic local save & resume. (Note: In-game UI language is currently Turkish.)',
-        dlTitle:'Download & Release Notes (v0.2.1-beta)',
-        dl1:'Windows x64 (Setup EXE & Portable ZIP): Free distribution via GitHub Releases (~295 MB, SHA-256 verified).',
+        dlTitle:'Download & Release Notes (v0.2.2-beta)',
+        dl1:'Windows x64 (Setup EXE & Portable ZIP): Free offline distribution via GitHub Releases (~295 MB, SHA-256 verified).',
         dl2:'Web Edition: Desktop Chrome, Edge, and Firefox (WebGL2). Mobile touch gameplay is not officially supported yet.',
-        dl3:'SmartScreen Notice: This initial Windows release is unsigned; verify SHA-256 and use More info → Run anyway. Never disable antivirus protection.',
+        dl3:'SmartScreen Notice: This Windows release is unsigned; verify SHA-256 and use More info → Run anyway. Never disable antivirus protection.',
         fbTitle:'Feedback & Support',
         fb1:'Bug reports, rule feedback, and suggestions are tracked via GitHub Issues.',
         fb2:'Release Notes and Known Issues are maintained in the official distribution repository.',
-        fb3:'Version: Public Beta v0.2.1 · Free, ad-free, no account required.',
+        fb3:'Version: Public Beta v0.2.2 · Free, ad-free, no account required.',
         onlineBadge:'IN DEVELOPMENT',
-        onlineDesc:'Alantor Amerikano Okey Online — featuring private friend tables, public lobby, AI reconnect takeover, and optional voice/video table chat — is currently in development as a separate product. No real-money gambling or pay-to-win.',
+        onlineDesc:'Alantor Amerikano Okey Online — featuring private friend tables, public lobby, and AI reconnect takeover — is currently in development as a separate product. No real-money gambling or pay-to-win.',
         privTitle:'Privacy Policy (Offline Edition)',
         privBody:'Alantor Amerikano Okey Offline collects zero personal data, includes no ads or analytics trackers, and sends no data to external servers. Saves and preferences stay strictly on your device.',
         termsTitle:'Terms of Use & Third-Party Licenses',
